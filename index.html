@@ -52,74 +52,104 @@ main{padding-bottom:100px}
  #screen-ajustes #apply{width:100%}
  #screen-tanque .resources{grid-template-columns:1fr}
 }
+
+#screen-operacao .drawing svg{max-height:none;min-height:0;width:100%;height:auto}
+#screen-operacao .controls{max-width:900px;gap:14px;margin:18px auto}
+#screen-operacao .controls button{min-height:62px;font-size:21px}
+#screen-operacao .stages span{padding:13px 4px;font-size:16px;font-weight:bold}
+#screen-operacao .live{font-size:17px;align-items:center;padding-top:8px}
+#screen-operacao .live b{font:700 26px Arial}
+#screen-operacao .titlebar{padding:10px}
+#screen-operacao .titlebar h1{font-size:25px}
+#screen-operacao .status{font-size:21px;min-width:210px}
+@media(max-width:650px){#screen-operacao .titlebar h1{font-size:16px}#screen-operacao .status{font-size:12px;min-width:110px}#screen-operacao .controls{gap:7px;margin:12px 0}#screen-operacao .controls button{font-size:14px;min-height:52px}#screen-operacao .stages span{font-size:10px;padding:10px 2px}#screen-operacao .live{font-size:11px}#screen-operacao .live b{font-size:19px}}
 </style></head><body><main>
-<section class="screen" id="screen-geral"><div class="titlebar"><h1>Linha geral</h1><span class="alarmSummary" id="homeAlarm">Sem alarmes</span></div><div class="lamps" aria-label="Torre de sinalização"><span class="lamp"><i id="ledRed"></i>FALHA</span><span class="lamp"><i id="ledAmber"></i>ESPERA</span><span class="lamp"><i id="ledGreen"></i>OPERAÇÃO</span></div><div class="homeControls"><button class="green" id="homeStart">▶ START (F1)</button><button class="amber" id="homePause">Ⅱ PAUSE (F2)</button><button class="red" id="homeStop">■ STOP (F3)</button></div><div class="stationGrid"><article class="station"><h2>Estação 10 · Entrada</h2><output id="st-entry">Posto pronto</output></article><article class="station"><h2>Estação 20 · Envase</h2><output id="st-fill">Posto pronto</output></article><article class="station"><h2>Estação 30 · Rosqueamento</h2><output id="st-screw">Posto pronto</output></article><article class="station"><h2>Estação 40 · Saída</h2><output id="st-exit">Posto pronto</output></article><article class="station"><h2>Linha geral</h2><output id="st-line">Parada</output></article><article class="station"><h2>Sensor · Garrafa</h2><output id="st-sensor">Livre</output></article></div><div class="statsbar"><div>Aprovadas<strong id="homeGood">0</strong></div><div>Reprovadas<strong id="homeBad">0</strong></div><div>Meta<strong id="homeGoal">20</strong></div></div></section><section class="screen" id="screen-operacao" hidden><div class="titlebar"><h1>Simulação da linha</h1><span id="status" class="status" role="status">Parada</span></div><div class="drawing"><svg viewBox="0 0 900 390" role="img" aria-label="Simulação animada de esteira, envase, rosqueamento e saída"><defs>
-<linearGradient id="steel"><stop stop-color="#4a6072"/><stop offset=".23" stop-color="#bdccd5"/><stop offset=".49" stop-color="#eef5f6"/><stop offset=".65" stop-color="#8299a9"/><stop offset="1" stop-color="#3e5567"/></linearGradient>
-<linearGradient id="tank" x2="1" y2="0"><stop stop-color="#354e62"/><stop offset=".35" stop-color="#a4bdcb"/><stop offset=".6" stop-color="#d4e0e7"/><stop offset="1" stop-color="#476375"/></linearGradient>
-<linearGradient id="blue"><stop stop-color="#2b7198"/><stop offset=".5" stop-color="#4cd6f7"/><stop offset="1" stop-color="#227396"/></linearGradient>
-<linearGradient id="glass"><stop stop-color="#9ce9fc" stop-opacity=".45"/><stop offset=".5" stop-color="#e5fbff" stop-opacity=".13"/><stop offset="1" stop-color="#9ce9fc" stop-opacity=".55"/></linearGradient>
-<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#345066" stroke-width=".5" opacity=".35"/></pattern>
-<pattern id="belt" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#223747"/><path d="M0 0V20" stroke="#4b667a" stroke-width="3"/></pattern>
-<filter id="shadow"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity=".4"/></filter></defs>
-<rect width="900" height="390" fill="#122030"/><rect width="900" height="390" fill="url(#grid)"/>
-<path d="M25 325H875" stroke="#365064" stroke-width="2"/>
-<g font-family="monospace" font-size="10" fill="#8faec6"><text x="27" y="24">LINHA 01</text><text x="690" y="24">SIMULAÇÃO</text></g>
-<!-- reservatório com visor e suporte -->
-<g filter="url(#shadow)"><rect x="80" y="65" width="105" height="116" rx="25" fill="url(#tank)" stroke="#a8c3d1"/><ellipse cx="132" cy="68" rx="52" ry="12" fill="url(#steel)" stroke="#b8c9d1"/><path d="M85 161L130 197L181 161" fill="url(#tank)" stroke="#8fa9ba"/><path d="M98 183V247M170 183V247" stroke="url(#steel)" stroke-width="7"/><rect x="119" y="91" width="26" height="66" rx="4" fill="#17334a" stroke="#7897ae"/><rect id="tankLiquid" x="122" y="110" width="20" height="44" fill="url(#blue)"/><path d="M123 105H132M123 120H132M123 135H132" stroke="#d8f4ff"/><rect x="112" y="47" width="40" height="9" rx="3" fill="#688698"/>
-<path d="M132 196V218H223V113H339V143" fill="none" stroke="#496176" stroke-width="14"/><path d="M132 196V218H223V113H339V143" fill="none" stroke="#a9c4d2" stroke-width="8"/><rect x="201" y="184" width="43" height="34" rx="7" fill="#246fa0" stroke="#64b8de"/><circle cx="222" cy="201" r="12" fill="url(#steel)"/><circle cx="222" cy="201" r="5" fill="#225571"/>
-</g>
-<g font-family="monospace" font-size="11" fill="#b5cada"><text x="102" y="39">TK-01</text><text x="195" y="240">B-01</text></g>
-<!-- sensores de nível do tanque: máximo e mínimo -->
-<g font-family="monospace" font-size="10"><path d="M151 100H181M151 146H181" stroke="#ddbb5b" stroke-dasharray="3 2"/><rect x="178" y="95" width="14" height="10" fill="#344d5f" stroke="#7f9aaa"/><circle id="levelMaxLamp" cx="185" cy="100" r="3" fill="#36594d"/><rect x="178" y="141" width="14" height="10" fill="#344d5f" stroke="#7f9aaa"/><circle id="levelMinLamp" cx="185" cy="146" r="3" fill="#38d99a"/><text x="195" y="100" fill="#a9c8d9">S03 MAX</text><text x="195" y="149" fill="#a9c8d9">S02 MIN</text><text id="tankPercent" x="132" y="239" fill="#7edaff" text-anchor="middle">80%</text></g>
-<!-- portais e bico -->
-<path d="M282 263V66H412V263" fill="none" stroke="#08131e" stroke-width="18"/><path d="M282 263V66H412V263" fill="none" stroke="url(#steel)" stroke-width="12"/>
-<rect x="319" y="87" width="51" height="35" rx="3" fill="#1c5f82" stroke="#5a99b8"/><rect x="331" y="120" width="26" height="27" fill="url(#steel)"/><path d="M337 147H351L348 164H341Z" fill="#c1d8e3"/>
-<path id="stream" d="M345 164V214" stroke="#4cd5f4" stroke-width="5" stroke-dasharray="6 3" visibility="hidden"/>
-<rect x="379" y="155" width="24" height="39" rx="3" fill="#182c3b" stroke="#577c94"/><circle cx="391" cy="166" r="5" fill="#58dbb1"/><path d="M391 178H397" stroke="#e1a94f" stroke-width="3"/>
-<!-- estação rosqueamento -->
-<path d="M546 263V64H676V263" fill="none" stroke="#08131e" stroke-width="18"/><path d="M546 263V64H676V263" fill="none" stroke="url(#steel)" stroke-width="12"/>
-<rect x="580" y="53" width="56" height="32" rx="3" fill="#345f7b" stroke="#799fb7"/><path d="M608 82V126" stroke="url(#steel)" stroke-width="9"/>
-<g id="head"><rect x="583" y="112" width="50" height="39" rx="5" fill="#1e638d" stroke="#75adcb"/><path d="M590 117V145M598 117V145M618 117V145M625 117V145" stroke="#143d58" stroke-width="3"/><rect x="600" y="151" width="17" height="24" fill="url(#steel)"/><path d="M590 174H627V188H620V197H615V188H602V197H596V188H590Z" fill="url(#steel)"/></g>
-<path d="M651 142H667V220H637" fill="none" stroke="#d6a653" stroke-width="5"/><rect x="645" y="124" width="28" height="26" rx="3" fill="#3a4c5b" stroke="#8a9aa5"/>
-<!-- magazine e calha do alimentador de tampas -->
-<g id="capFeeder"><rect x="760" y="47" width="42" height="72" rx="3" fill="#344c60" stroke="#a8c6d8"/><rect x="766" y="52" width="30" height="60" fill="#172a3a"/><g id="capStack"></g><path d="M780 119V138H699L609 169" fill="none" stroke="#adc0cc" stroke-width="12"/><path d="M780 119V138H699L609 169" fill="none" stroke="#304e65" stroke-width="7"/><rect id="capSensor" x="694" y="128" width="12" height="17" fill="#e6b044" stroke="#c8d6de"/><g font-family="monospace" font-size="10" fill="#b0cee0"><text x="743" y="38">AL-01 / TAMPAS</text><text id="capsLabel" x="781" y="165" text-anchor="middle">20 un</text><text x="687" y="119">S04</text></g></g>
-<rect id="movingCap" x="-13" y="-4" width="26" height="9" rx="2" fill="#438aff" stroke="#a0caff" visibility="hidden"/>
-<!-- torre de sinalização -->
-<g transform="translate(95,0)">
-<path d="M737 220V128" stroke="url(#steel)" stroke-width="6"/><rect x="726" y="82" width="23" height="49" rx="4" fill="#101c28" stroke="#6b8294"/><rect id="signalRed" x="729" y="85" width="17" height="12" rx="2" fill="#7c353d"/><rect id="signalAmber" x="729" y="101" width="17" height="11" rx="2" fill="#95743b"/><rect id="signalGreen" x="729" y="116" width="17" height="11" rx="2" fill="#38d99a"/>
-</g><!-- convoyeur -->
-<g filter="url(#shadow)"><path d="M80 293L66 343H90L109 293M789 293L808 343H832L813 293" fill="url(#steel)" stroke="#6b8799"/><path d="M91 324H805" stroke="#4b6478" stroke-width="6"/>
-<rect x="38" y="265" width="824" height="43" rx="21" fill="url(#steel)" stroke="#93b0c1"/><rect x="43" y="271" width="814" height="29" rx="14" fill="#102130"/><g id="rollers"></g><rect x="51" y="258" width="798" height="12" rx="4" fill="url(#belt)"/><rect x="56" y="249" width="786" height="4" fill="#acbec9"/><path d="M86 245V274M433 245V274M767 245V274" stroke="#71899c" stroke-width="4"/>
-<rect x="51" y="299" width="53" height="26" rx="5" fill="#27638b" stroke="#739ab2"/><circle cx="78" cy="312" r="10" fill="url(#steel)"/></g>
-<g font-family="monospace" font-size="10" fill="#74cae5"><text x="304" y="45">EV-01 / ENVASE</text><text x="556" y="40">RS-01 / TAMPA</text></g>
-<g id="bottle"><path d="M-10-88V-70L-23-56V0H23V-56L10-70V-88Z" fill="url(#glass)" fill-opacity="1" stroke="#5794b2" stroke-width="2"/><rect id="liquid" x="-20" y="-2" width="40" height="0" rx="2" fill="url(#blue)"/><rect x="-18" y="-45" width="36" height="22" rx="3" fill="white"/><text x="0" y="-30" text-anchor="middle" font-size="10" fill="#2365a7">ENVASE</text><rect id="cap" x="-13" y="-94" width="26" height="9" rx="2" fill="#1c63c9" visibility="hidden"/></g><g fill="#a8bed0" font-family="system-ui" font-size="14" text-anchor="middle"><text x="115" y="375">01 · Entrada</text><text x="345" y="375">02 · Envase</text><text x="609" y="375">03 · Rosqueamento</text><text x="800" y="375">04 · Saída</text></g><path d="M305 250H337" stroke="#eead4d" stroke-width="1" stroke-dasharray="3 3"/><rect id="sensor" x="304" y="245" width="12" height="20" rx="2" fill="#e8b34a"/></svg></div><div class="stages" id="stages"><span>Transporte</span><span>Envase</span><span>Tampa / Rosca</span><span>Saída</span></div><div class="controls"><button class="green" id="start">▶ LIGAR</button><button class="amber" id="pause">Ⅱ PAUSAR</button><button class="red" id="stop">■ PARAR</button></div><div class="live"><span>APROVADAS <b id="goodLive">0</b></span><span>CICLO <b id="cycleLive">0,0 s</b></span><span id="cycleMessage">Aguardando partida</span></div></section>
+<section class="screen" id="screen-geral"><div class="titlebar"><h1>Linha geral</h1><span class="alarmSummary" id="homeAlarm">Sem alarmes</span></div><div class="lamps" aria-label="Torre de sinalização"><span class="lamp"><i id="ledRed"></i>FALHA</span><span class="lamp"><i id="ledAmber"></i>ESPERA</span><span class="lamp"><i id="ledGreen"></i>OPERAÇÃO</span></div><div class="homeControls"><button class="green" id="homeStart">▶ START (F1)</button><button class="amber" id="homePause">Ⅱ PAUSE (F2)</button><button class="red" id="homeStop">■ STOP (F3)</button></div><div class="stationGrid"><article class="station"><h2>Estação 10 · Entrada</h2><output id="st-entry">Posto pronto</output></article><article class="station"><h2>Estação 20 · Envase</h2><output id="st-fill">Posto pronto</output></article><article class="station"><h2>Estação 30 · Rosqueamento</h2><output id="st-screw">Posto pronto</output></article><article class="station"><h2>Estação 40 · Saída</h2><output id="st-exit">Posto pronto</output></article><article class="station"><h2>Linha geral</h2><output id="st-line">Parada</output></article><article class="station"><h2>Sensor · Garrafa</h2><output id="st-sensor">Livre</output></article></div><div class="statsbar"><div>Aprovadas<strong id="homeGood">0</strong></div><div>Reprovadas<strong id="homeBad">0</strong></div><div>Meta<strong id="homeGoal">20</strong></div></div></section><section class="screen" id="screen-operacao" hidden><div class="titlebar"><h1>Simulação da linha</h1><span id="status" class="status" role="status">Parada</span></div><div class="drawing"><svg viewBox="0 0 1200 480" role="img" aria-label="Linha simulada: tanque de 10.000 litros com sensor ultrassônico, quatro bicos de envase, rosqueador e alimentador de tampas"><defs>
+<linearGradient id="steel"><stop stop-color="#415769"/><stop offset=".22" stop-color="#b6c6d2"/><stop offset=".48" stop-color="#f2f7fa"/><stop offset=".7" stop-color="#91a5b5"/><stop offset="1" stop-color="#3e5366"/></linearGradient>
+<linearGradient id="tank"><stop stop-color="#698090"/><stop offset=".32" stop-color="#e8eff6"/><stop offset=".65" stop-color="#afbecd"/><stop offset="1" stop-color="#526877"/></linearGradient>
+<linearGradient id="blue"><stop stop-color="#0876b5"/><stop offset=".5" stop-color="#06d2fb"/><stop offset="1" stop-color="#0085bd"/></linearGradient>
+<linearGradient id="glass"><stop stop-color="#9eeaff" stop-opacity=".65"/><stop offset=".45" stop-color="#d7f7ff" stop-opacity=".18"/><stop offset="1" stop-color="#8cdfff" stop-opacity=".65"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#29445b" opacity=".3"/></pattern>
+<pattern id="belt" width="22" height="12" patternUnits="userSpaceOnUse"><rect width="22" height="12" fill="#213949"/><path d="M1 0V12" stroke="#667e8e" stroke-width="3"/></pattern>
+<g id="petShape"><path d="M-8-87H8V-73L19-57V0H-19V-57L-8-73Z" fill="url(#glass)" stroke="#8edfff" stroke-width="1.5"/><path d="M-13-51V-8" stroke="#d3faff" stroke-opacity=".5" stroke-width="2"/><ellipse cy="-87" rx="8" ry="2.5" fill="#b1edff"/></g>
+</defs><rect width="1200" height="480" fill="#091d2b"/><rect width="1200" height="480" fill="url(#grid)"/>
+<!-- Tanque, visor, bomba e medição ultrassônica -->
+<g stroke="#b7c9d5" fill="url(#tank)"><path d="M78 200V355M190 200V355" stroke-width="8"/><rect x="65" y="75" width="140" height="166" rx="28"/><path d="M67 222Q135 252 203 222L135 276Z"/><ellipse cx="135" cy="78" rx="70" ry="18"/></g>
+<g text-anchor="middle" fill="#e1edf6" font-family="Arial" font-size="16"><text x="135" y="32">TK-01</text><text x="135" y="52">(10.000 L)</text></g>
+<rect x="116" y="120" width="38" height="99" rx="5" fill="#08243b" stroke="#557b96" stroke-width="3"/><rect id="tankLiquid" x="121" y="143" width="28" height="72" fill="url(#blue)"/><path d="M122 140H134M122 162H134M122 184H134M122 206H134" stroke="#c5f3ff"/>
+<text id="tankPercent" x="135" y="110" text-anchor="middle" fill="#71ddff" font-family="Arial" font-size="16">80%</text>
+<path d="M135 275V305H270V187H417" fill="none" stroke="#617e94" stroke-width="16"/><path d="M135 275V305H270V187H417" fill="none" stroke="#c2d2de" stroke-width="9"/>
+<g id="pumpHousing"><rect x="239" y="284" width="55" height="43" rx="7" fill="#126d9e" stroke="#82c6e5"/><circle cx="266" cy="305" r="16" fill="url(#steel)"/><circle cx="266" cy="305" r="7" fill="#184e6a"/></g><text x="266" y="276" fill="#dfedf8" text-anchor="middle" font-size="17">B-01</text>
+<g id="ultrasonic"><path d="M196 79V101" stroke="#24394a" stroke-width="12"/><rect x="188" y="78" width="16" height="21" rx="3" fill="url(#steel)"/><path d="M188 110Q196 119 204 110M181 117Q196 135 211 117M174 125Q196 151 218 125" fill="none" stroke="#08c6f2" stroke-width="3"/><path d="M207 81L222 62" stroke="#b8ccdb"/><rect x="219" y="41" width="116" height="46" rx="15" fill="#081a28" stroke="#adc6d9"/><text x="277" y="60" text-anchor="middle" fill="#e7f7ff" font-size="13">Sensor</text><text x="277" y="77" text-anchor="middle" fill="#e7f7ff" font-size="13">Ultrassônico</text></g>
+<!-- Cabeçote com quatro bicos -->
+<g fill="#08283f" stroke="#158ac8"><rect x="409" y="40" width="258" height="32" rx="7"/><rect x="742" y="40" width="232" height="32" rx="7"/></g><g fill="#dceefa" text-anchor="middle" font-size="16"><text x="538" y="62">EV-01 / ENVASE (4 BICOS)</text><text x="858" y="62">RS-01 / ROSQUEAMENTO</text></g>
+<path d="M386 356V91H681V356" fill="none" stroke="#102e43" stroke-width="18"/><path d="M386 356V91H681V356" fill="none" stroke="url(#steel)" stroke-width="12"/>
+<g id="nozzleAssembly"><rect x="396" y="160" width="274" height="15" fill="url(#steel)" stroke="#c2d2dd"/><rect x="518" y="86" width="32" height="53" fill="url(#steel)"/>
+<path d="M534 130Q449 125 449 160" fill="none" stroke="#02aee3" stroke-width="6"/><g fill="url(#steel)" stroke="#a4bbc9"><rect x="439" y="182" width="20" height="29"/><path d="M441 212H457L453 229H445Z"/><path d="M446 229V239H452V229"/></g><path d="M534 130Q504 125 504 160" fill="none" stroke="#02aee3" stroke-width="6"/><g fill="url(#steel)" stroke="#a4bbc9"><rect x="494" y="182" width="20" height="29"/><path d="M496 212H512L508 229H500Z"/><path d="M501 229V239H507V229"/></g><path d="M534 130Q559 125 559 160" fill="none" stroke="#02aee3" stroke-width="6"/><g fill="url(#steel)" stroke="#a4bbc9"><rect x="549" y="182" width="20" height="29"/><path d="M551 212H567L563 229H555Z"/><path d="M556 229V239H562V229"/></g><path d="M534 130Q614 125 614 160" fill="none" stroke="#02aee3" stroke-width="6"/><g fill="url(#steel)" stroke="#a4bbc9"><rect x="604" y="182" width="20" height="29"/><path d="M606 212H622L618 229H610Z"/><path d="M611 229V239H617V229"/></g></g><g id="stream" visibility="hidden" stroke="#10c9ff" stroke-width="4" stroke-dasharray="6 3"><path d="M449 239V280"/><path d="M504 239V280"/><path d="M559 239V280"/><path d="M614 239V280"/></g><g id="fillBottle0" transform="translate(449,345)"><rect id="fillLiquid0" x="-16" y="-2" width="32" height="0" rx="2" fill="url(#blue)"/><use href="#petShape"/></g><g id="fillBottle1" transform="translate(504,345)"><rect id="fillLiquid1" x="-16" y="-2" width="32" height="0" rx="2" fill="url(#blue)"/><use href="#petShape"/></g><g id="fillBottle2" transform="translate(559,345)"><rect id="fillLiquid2" x="-16" y="-2" width="32" height="0" rx="2" fill="url(#blue)"/><use href="#petShape"/></g><g id="fillBottle3" transform="translate(614,345)"><rect id="fillLiquid3" x="-16" y="-2" width="32" height="0" rx="2" fill="url(#blue)"/><use href="#petShape"/></g><g id="fillClamps" fill="#ffd336" stroke="#9a7315" stroke-width="2"><rect x="383" y="321" width="17" height="43"/><rect x="662" y="321" width="17" height="43"/></g>
+<!-- Rosqueador e magazine, sem sensor de tampa no desenho -->
+<path d="M772 355V100H949V355" fill="none" stroke="url(#steel)" stroke-width="13"/><rect x="832" y="89" width="66" height="47" rx="4" fill="#196d9d" stroke="#6ab4da"/><path d="M865 136V178" stroke="url(#steel)" stroke-width="10"/>
+<g id="head"><rect x="838" y="175" width="54" height="17" rx="3" fill="url(#steel)"/><path d="M838 190V222L847 232V194M892 190V222L883 232V194" fill="url(#steel)" stroke="#a7c1cf" stroke-width="3"/></g>
+<path d="M936 220V343H794" fill="none" stroke="#deb034" stroke-width="5"/>
+<g id="bottle" transform="translate(865,345)" visibility="hidden"><rect id="liquid" x="-16" y="-2" width="32" height="0" fill="url(#blue)"/><use href="#petShape"/><rect id="cap" x="-10" y="-94" width="20" height="10" rx="2" fill="#009ce0" stroke="#9ee3ff" visibility="hidden"/></g>
+<text x="1074" y="49" text-anchor="middle" fill="#e0eef8" font-size="17">AL-01 / TAMPAS</text><rect x="1044" y="64" width="62" height="109" rx="5" fill="url(#steel)" stroke="#c2d1db"/><rect x="1052" y="72" width="46" height="92" fill="#092233"/><g id="capStack"></g>
+<path d="M1075 172V208H963L889 241" fill="none" stroke="#6b8397" stroke-width="15"/><path d="M1075 172V208H963L889 241" fill="none" stroke="#c3d3df" stroke-width="7"/><text id="capsLabel" x="1075" y="193" text-anchor="middle" fill="#a9def6" font-size="12">20 un</text>
+<rect id="movingCap" x="-10" y="-5" width="20" height="10" rx="2" fill="#06b9ee" stroke="#a8efff" visibility="hidden"/>
+<g><rect x="1136" y="107" width="33" height="77" rx="7" fill="#03111b" stroke="#aac4d6"/><rect id="signalRed" x="1142" y="114" width="21" height="17" rx="3"/><rect id="signalAmber" x="1142" y="138" width="21" height="17" rx="3"/><rect id="signalGreen" x="1142" y="162" width="21" height="16" rx="3"/></g>
+<!-- Esteira e acionamento -->
+<path d="M104 397L83 453H113L138 397M1081 397L1105 453H1137L1114 397" fill="url(#steel)" stroke="#99b3c5"/><path d="M60 431H1150" stroke="#7793a8" stroke-width="6"/>
+<rect x="60" y="356" width="1090" height="56" rx="27" fill="url(#steel)" stroke="#b1c9da"/><rect x="66" y="361" width="1078" height="44" rx="22" fill="#0a1b28"/><g id="rollers"></g><rect x="78" y="346" width="1050" height="13" rx="5" fill="url(#belt)"/><path d="M80 342H1130" stroke="#b8cfdd" stroke-width="5"/>
+<rect x="73" y="402" width="70" height="35" rx="5" fill="#116f9d" stroke="#8fd6ee"/><circle cx="108" cy="420" r="15" fill="url(#steel)"/>
+<rect id="sensor" x="381" y="319" width="17" height="42" fill="#ffd336" stroke="#a5aab1"/>
+</svg></div><div class="stages" id="stages"><span>01 · Entrada</span><span>02 · Envase (4 bicos)</span><span>03 · Rosqueamento</span><span>04 · Saída</span></div><div class="controls"><button class="green" id="start">▶ LIGAR</button><button class="amber" id="pause">Ⅱ PAUSAR</button><button class="red" id="stop">■ PARAR</button></div><div class="live"><span>APROVADAS <b id="goodLive">0</b></span><span>CICLO <b id="cycleLive">0,0 s</b></span><span id="cycleMessage">Aguardando partida</span></div></section>
 <section class="screen" id="screen-producao" hidden><h1>Produção</h1><div class="grid"><div class="metric"><span>APROVADAS</span><strong id="good">0</strong></div><div class="metric"><span>REFUGOS</span><strong id="bad">0</strong></div><div class="metric"><span>META ATINGIDA</span><strong id="progress">0%</strong></div><div class="metric"><span>TEMPO DE OPERAÇÃO</span><strong id="time">00:00</strong></div></div><div class="row space"><button class="red" id="reset" title="Cancela o ciclo e zera as contagens desta sessão">ZERAR PRODUÇÃO</button></div></section>
 
 <section class="screen" id="screen-alarmes" hidden><div class="titlebar"><h1>Alarmes / Sinais</h1></div><div id="alarmState" role="status">Sem falha</div><div class="row"><button id="fault" class="red">SIMULAR FALHA</button><button id="reject" class="amber">SIMULAR REFUGO</button><button id="lowTank" class="amber">NÍVEL BAIXO</button><button id="emptyCaps" class="amber">SEM TAMPAS</button></div><p id="rejectStatus" class="note" role="status">Nenhum refugo programado.</p><div class="inputs"><div class="signal"><span>M01 · Esteira</span><b id="motor">Desligada</b></div><div class="signal"><span>B01 · Bomba</span><b id="pump">Desligada</b></div><div class="signal"><span>RS01 · Rosqueador</span><b id="servo">Recuado</b></div><div class="signal"><span>S01 · Presença</span><b id="presence">Livre</b></div></div><div class="inputs"><div class="signal"><span>S02 · Nível mínimo</span><b id="minSignal">OK</b></div><div class="signal"><span>S03 · Nível máximo</span><b id="maxSignal">Livre</b></div><div class="signal"><span>S04 · Presença de tampa</span><b id="capsSignal">OK</b></div><div class="signal"><span>AL01 · Alimentador</span><b id="feedSignal">Em espera</b></div></div><div class="divider"></div><h2>TABELA DE ALARMES · A01–A07</h2><div class="tablewrap"><table class="alarmtable" aria-label="Tabela de alarmes propostos A01 a A07"><thead><tr><th scope="col">Código</th><th scope="col">Alarme proposto</th><th scope="col">Sinal / Entrada CLP</th><th scope="col">Efeito esperado no sistema</th><th scope="col">Ação do operador</th></tr></thead><tbody><tr><td>A01</td><td>Nível mínimo de suco</td><td>SL1 (X32)</td><td>Inibir dosagem</td><td>Checar produto no tanque, linha sanitária e sensor; liberar após correção.</td></tr><tr><td>A02</td><td>Pressão abaixo do limite</td><td>SP1 (X33)</td><td>Inibir movimentos dependentes</td><td>Verificar compressor, regulador e rede pneumática; chamar responsável.</td></tr><tr><td>A03</td><td>Cabeçote sem fim de curso</td><td>SM7 / SM8 (X26–X27)</td><td>Parar sequência e sinalizar</td><td>Não acessar zona perigosa; solicitar inspeção técnica.</td></tr><tr><td>A04</td><td>Frasco ausente</td><td>SC2–SC5 (X1–X4)</td><td>Não dosar naquela condição</td><td>Verificar alimentação dos frascos na esteira e alinhamento do sensor capacitivo.</td></tr><tr><td>A05</td><td>Falta de tampa</td><td>ST1 (X34)</td><td>Não executar fechamento</td><td>Verificar posicionamento da tampa de 28 mm e calha de alimentação.</td></tr><tr><td>A06</td><td>Falha de comunicação IHM/CLP</td><td>Porta RS485</td><td>Bloquear comandos dependentes</td><td>Conferir cabo, terminação e parâmetros de comunicação com técnico habilitado.</td></tr><tr><td>A07</td><td>Emergência acionada</td><td>KS1 (X36) + Relé Seg.</td><td>Executar função de segurança projetada</td><td>Corrigir risco, realizar rearme intencional (SB3 / X35) e emitir nova partida.</td></tr></tbody></table></div><p class="note">Mapeamento proposto do projeto. Nesta IHM, os sinais são simulados e o CLP físico está desconectado. A parada de emergência física e as proteções de segurança permanecem independentes da IHM.</p><div class="divider"></div><h2>EVENTOS</h2><div class="tablewrap"><table class="alarmtable"><thead><tr><th>Nº</th><th>Estação</th><th>Hora</th><th>Descrição</th></tr></thead><tbody id="log" aria-live="polite"></tbody></table></div><p class="note">Sinais virtuais. Equipamento real desconectado.</p></section><section class="screen" id="screen-ajustes" hidden><h1>Ajustes</h1><div class="panel form"><h2>RECEITA 01</h2><label class="field" for="fill"><span>Tempo de envase</span><input id="fill" type="number" min="1" max="20" value="3"><small>s</small></label><label class="field" for="screw"><span>Tempo de rosqueamento</span><input id="screw" type="number" min="1" max="15" value="2"><small>s</small></label><label class="field" for="goal"><span>Meta de produção</span><input id="goal" type="number" min="1" max="10000" value="20"><small>un</small></label><button id="apply" class="space">APLICAR</button><p class="note" id="applyStatus" role="status"></p></div></section><section class="screen" id="screen-tanque" hidden><h1>Tanque / Abastecimento</h1><div class="resources"><div class="resource"><div class="reading"><span>TK01 · Nível do tanque</span><output id="tankHome">80%</output></div><div class="bar"><div id="tankBar"></div></div><button id="refillTank">ABASTECER TANQUE</button></div><div class="resource"><div class="reading"><span>AL01 · Alimentador</span><output id="capsHome">20 tampas</output></div><div class="bar"><div id="capsBar"></div></div><button id="refillCaps">REPOR TAMPAS</button></div></div></section></main><nav aria-label="Telas da IHM"><a href="#geral" data-page="geral">GERAL</a><a href="#operacao" data-page="operacao" >SIMULAÇÃO</a><a href="#producao" data-page="producao">PRODUÇÃO</a><a href="#ajustes" data-page="ajustes">AJUSTES</a><a href="#tanque" data-page="tanque">TANQUE</a><a href="#alarmes" data-page="alarmes">ALARMES</a></nav><script>
 const $=id=>document.getElementById(id);
 let running=false,paused=false,fault=false,reject=false,t=0,elapsed=0,good=0,bad=0;
 let f=3,s=2,pendingFill=3,pendingScrew=2,appliedGoal=20,last=performance.now();
+let conveyorTravel=0;
 let tankLevel=80,capStock=20,capTaken=false,waitingCaps=false,eventNumber=0,previousAlarm='';
-const MIN_LEVEL=15,WARNING_LEVEL=30,DOSE=2,CAP_BATCH=20;
+const MIN_LEVEL=15,WARNING_LEVEL=30,DOSE=0.02,CAP_BATCH=20;
 function log(m,station='Geral',isFault=false){const row=document.createElement('tr');if(isFault)row.className='faultrow';[String(++eventNumber).padStart(3,'0'),station,new Date().toLocaleTimeString('pt-BR'),m].forEach(value=>{const cell=document.createElement('td');cell.textContent=value;row.appendChild(cell)});$('log').prepend(row);while($('log').children.length>100)$('log').lastElementChild.remove()}
 function settings(){f=pendingFill;s=pendingScrew}
 function blocked(){return fault||tankLevel<=MIN_LEVEL}
 function active(){return running&&!paused&&!blocked()&&!waitingCaps}
-function cycle(){if(t<2)return {stage:0,x:65+140*t,fill:0};if(t<2+f)return {stage:1,x:345,fill:(t-2)/f};if(t<4+f)return {stage:0,x:345+(t-2-f)*132,fill:1};if(t<5+f)return {stage:2,x:609,fill:1,feeding:true,feed:(t-4-f)};if(t<5+f+s)return {stage:2,x:609,fill:1,screwing:true};return {stage:3,x:609+(t-5-f-s)*105,fill:1}}
+function cycle(){
+ if(t<2)return {stage:0,fill:0,loading:t/2};
+ if(t<2+f)return {stage:1,fill:(t-2)/f};
+ if(t<4+f)return {stage:0,fill:1,transfer:(t-2-f)/2};
+ const index=Math.min(3,Math.floor((t-4-f+1e-8)/(s+2))),part=t-4-f-index*(s+2);
+ return {stage:part>=1+s-1e-8?3:2,fill:1,index,feeding:part<1-1e-8,feed:Math.min(1,part),screwing:part>=1-1e-8&&part<1+s-1e-8,exit:Math.max(0,part-1-s)};
+}
+function batchEnds(){const ends=[2,2+f,4+f];for(let i=0;i<4;i++){const base=4+f+i*(s+2);ends.push(base+1,base+1+s,base+2+s)}return ends}
 function alarms(){const list=[];if(fault)list.push('F01 · Falha simulada');if(tankLevel<=MIN_LEVEL)list.push('A01 · Nível mínimo de suco');if(waitingCaps)list.push('A05 · Falta de tampa');return list}
 function lamps(id,on,color,dim){const el=$(id);el.setAttribute('fill',on?color:dim);el.style.filter=on?'drop-shadow(0 0 4px '+color+')':'none'}
 function signal(id,value,state='on'){$(id).textContent=value;$(id).dataset.state=state}
 function render(){
  const c=cycle(),on=active(),red=blocked(),yellow=!red&&(!on||tankLevel<=WARNING_LEVEL),green=on&&!red;
  const list=alarms();const label=list.length?list.join(' / '):paused?'Pausada':running?c.feeding?'Alimentando tampa':c.screwing?'Rosqueando':['Transportando','Envasando','Rosqueando','Liberando'][c.stage]:'Linha parada';
- $('bottle').setAttribute('transform',`translate(${c.x},263)`);$('liquid').setAttribute('height',c.fill*53);$('liquid').setAttribute('y',-c.fill*53-2);
+ for(let i=0;i<4;i++){
+  const x=449+i*55,load=c.loading??1;
+  const moving=c.stage===0&&c.transfer!==undefined;
+  const bx=c.loading!==undefined?x-(1-load)*340:moving?x+c.transfer*251:c.index!==undefined?x+251+c.index*55:x;
+  const visible=c.index===undefined||i<3-c.index;
+  $('fillBottle'+i).setAttribute('transform',`translate(${bx},345)`);
+  $('fillBottle'+i).setAttribute('visibility',visible?'visible':'hidden');
+  $('fillLiquid'+i).setAttribute('height',c.fill*58);$('fillLiquid'+i).setAttribute('y',-c.fill*58-2);
+ }
+ $('bottle').setAttribute('visibility',c.index!==undefined?'visible':'hidden');
+ $('bottle').setAttribute('transform',`translate(${865+(c.exit||0)*260},345)`);
+ $('liquid').setAttribute('height',58);$('liquid').setAttribute('y',-60);
  $('cap').setAttribute('visibility',capTaken&&(!c.feeding||c.feed>=.98)?'visible':'hidden');
  $('movingCap').setAttribute('visibility',capTaken&&c.feeding?'visible':'hidden');
- const u=c.feed||0;let cx,cy;if(u<.35){cx=780;cy=119+u/.35*19}else if(u<.7){cx=780-(u-.35)/.35*81;cy=138}else{cx=699-(u-.7)/.3*90;cy=138+(u-.7)/.3*31}
+ const u=c.feed||0;let cx,cy;if(u<.3){cx=1075;cy=173+u/.3*35}else if(u<.65){cx=1075-(u-.3)/.35*112;cy=208}else{cx=963-(u-.65)/.35*98;cy=208+(u-.65)/.35*43}
  $('movingCap').setAttribute('transform',`translate(${cx},${cy})`);
- $('stream').setAttribute('visibility',on&&c.stage===1?'visible':'hidden');$('head').setAttribute('transform',`translate(0,${c.screwing?35:0})`);
- const levelHeight=60*tankLevel/100;$('tankLiquid').setAttribute('height',levelHeight);$('tankLiquid').setAttribute('y',154-levelHeight);$('tankPercent').textContent=Math.round(tankLevel)+'%';
- lamps('levelMinLamp',tankLevel>MIN_LEVEL,'#40efa0','#a23434');lamps('levelMaxLamp',tankLevel>=90,'#40efa0','#29483f');lamps('capSensor',capStock>0||capTaken,'#40efa0','#a23434');
+ $('stream').setAttribute('visibility',on&&c.stage===1?'visible':'hidden');
+ $('head').setAttribute('transform',`translate(0,${c.screwing?23:0})`);
+ $('fillClamps').setAttribute('transform',`translate(0,${c.stage===1?0:18})`);
+ const levelHeight=90*tankLevel/100;$('tankLiquid').setAttribute('height',levelHeight);$('tankLiquid').setAttribute('y',215-levelHeight);$('tankPercent').textContent=Math.round(tankLevel)+'%';
+ $('pumpHousing').style.filter=on&&c.stage===1?'drop-shadow(0 0 5px #00bfff)':'none';
+ $('belt').setAttribute('patternTransform',`translate(${conveyorTravel*35%22},0)`);
  lamps('signalRed',red,'#ff4545','#54292d');lamps('signalAmber',yellow,'#ffda36','#554725');lamps('signalGreen',green,'#40ee87','#234e3c');
  [['ledRed',red,'#ff4545'],['ledAmber',yellow,'#f6ca2d'],['ledGreen',green,'#21d55a']].forEach(([id,lit,col])=>{$(id).className=lit?'lit':'';$(id).style.background=lit?col:'#46535d';$(id).style.color=col;$(id).setAttribute('aria-label',lit?'Aceso':'Apagado')});
  $('sensor').setAttribute('fill',c.stage===1?'#52f0c0':'#786747');
@@ -139,17 +169,16 @@ function render(){
 }
 function tick(now){let dt=Math.max(0,Math.min((now-last)/1000,.1));last=now;
  if(active()){
-  // Split at boundaries: pump only consumes liquid during actual filling.
   let remaining=dt;while(remaining>1e-8&&active()){
-   const c=cycle(),ends=[2,2+f,4+f,5+f,5+f+s,7+f+s];const next=ends.find(v=>v>t+1e-8)||7+f+s;
-   if(c.feeding&&!capTaken){if(capStock<=0){waitingCaps=true;log('Aguardando reposição de tampas','AL01');break}capStock--;capTaken=true;log('Tampa liberada para garrafa','AL01')}
+   const c=cycle(),ends=batchEnds(),next=ends.find(v=>v>t+1e-8)||ends.at(-1);
+   if(c.feeding&&!capTaken){if(capStock<=0){waitingCaps=true;log('Aguardando reposição de tampas','AL01');break}capStock--;capTaken=true;log('Tampa liberada para garrafa '+(c.index+1)+'/4','AL01')}
    let step=Math.min(remaining,Math.max(0,next-t));
    if(c.stage===1)step=Math.min(step,Math.max(0,(tankLevel-MIN_LEVEL)/(DOSE/f)));
    if(step<1e-8){if(c.stage===1)tankLevel=MIN_LEVEL;break}
-   t+=step;elapsed+=step;remaining-=step;if(c.stage===1)tankLevel=Math.max(MIN_LEVEL,tankLevel-step*DOSE/f);
-   // Snap times at station transitions to avoid float errors.
+   t+=step;elapsed+=step;if(c.stage===0||c.stage===3)conveyorTravel+=step;remaining-=step;if(c.stage===1)tankLevel=Math.max(MIN_LEVEL,tankLevel-step*DOSE/f);
    if(Math.abs(t-next)<1e-7)t=next;
-   if(t>=7+f+s-1e-8){if(reject){bad++;reject=false;log('Garrafa rejeitada na inspeção','Saída')}else{good++;log('Garrafa aprovada','Saída')}t=0;capTaken=false;settings()}
+   if(c.stage===3&&Math.abs(t-next)<1e-7){if(reject){bad++;reject=false;log('Garrafa rejeitada na inspeção','Saída')}else{good++;log('Garrafa aprovada','Saída')}capTaken=false}
+   if(t>=ends.at(-1)-1e-8){t=0;capTaken=false;settings()}
   }
  }
  render();requestAnimationFrame(tick)
@@ -167,10 +196,11 @@ $('reset').onclick=()=>{stop();good=bad=elapsed=0;log('Contagens zeradas')};
 $('apply').onclick=()=>{const fi=+$('fill').value,sc=+$('screw').value,go=+$('goal').value;if(!Number.isFinite(fi)||fi<1||fi>20||!Number.isFinite(sc)||sc<1||sc>15||!Number.isInteger(go)||go<1||go>10000){$('applyStatus').textContent='Envase: 1–20 s. Rosca: 1–15 s. Meta: 1–10.000.';return}pendingFill=fi;pendingScrew=sc;appliedGoal=go;if(!running&&t===0)settings();$('applyStatus').textContent='Receita aplicada para o próximo ciclo.';log('Receita aplicada: '+fi+' s / '+sc+' s')};
 function navigate(){let page=location.hash.slice(1)||'geral';if(!['geral','operacao','producao','ajustes','tanque','alarmes'].includes(page))page='geral';document.querySelectorAll('.screen').forEach(e=>e.hidden=e.id!=='screen-'+page);document.querySelectorAll('nav a').forEach(e=>{if(e.dataset.page===page)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')});window.scrollTo(0,0)}
 window.addEventListener('hashchange',navigate);window.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;const ids={F1:'homeStart',F2:'homePause',F3:'homeStop'};if(ids[e.key]){e.preventDefault();$(ids[e.key]).click()}});
-for(let i=0;i<25;i++)$('rollers').innerHTML+=`<circle cx="${65+i*32}" cy="285" r="10" fill="#718e9f"/><circle cx="${65+i*32}" cy="285" r="4" fill="#294658"/>`;
-for(let i=0;i<8;i++)$('capStack').innerHTML+=`<rect id="stack${i}" x="769" y="${104-i*7}" width="24" height="5" rx="1" fill="#438aff" stroke="#a0caff"/>`;
+for(let i=0;i<24;i++)$('rollers').innerHTML+=`<circle cx="${87+i*45}" cy="383" r="15" fill="url(#steel)"/><circle cx="${87+i*45}" cy="383" r="5" fill="#17394d"/>`;
+for(let i=0;i<8;i++)$('capStack').innerHTML+=`<rect id="stack${i}" x="1057" y="${151-i*10}" width="36" height="7" rx="2" fill="#0fb7ed" stroke="#b3ebff"/>`;
 navigate();log('Sistema pronto');render();requestAnimationFrame(tick);
 </script></body></html>
+
 
 
 
